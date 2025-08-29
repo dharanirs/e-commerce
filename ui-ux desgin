@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleek E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+        .nav-item {
+            transition: color 0.2s ease;
+        }
+        .nav-item:hover {
+            color: #4a5568;
+        }
+        .btn-primary {
+            transition: background-color 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2c5282;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                <a href="#">ShopSmart</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="nav-item text-gray-600 hover:text-gray-900">Products</a>
+                <a href="#" class="nav-item text-gray-600 hover:text-gray-900">Categories</a>
+                <a href="#" class="nav-item text-gray-600 hover:text-gray-900">About</a>
+                <a href="#" class="nav-item text-gray-600 hover:text-gray-900">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 focus:outline-none" onclick="toggleCart()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.705.439 2.197L13.5 21l-.693-.693A1.95 1.95 0 0018 14.59V13.5m-6-6h.01M12 7v3m-3-3h6" />
+                    </svg>
+                    <span id="cart-item-count" class="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12 flex-grow">
+        <h2 class="text-4xl font-extrabold text-gray-800 text-center mb-12">Featured Products</h2>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Product cards will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden justify-center items-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-xl mx-4">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h3 class="text-2xl font-bold text-gray-800">Your Cart</h3>
+                <button class="text-gray-500 hover:text-gray-800" onclick="toggleCart()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <div id="cart-empty-message" class="text-center text-gray-500 hidden mt-4">
+                Your cart is empty.
+            </div>
+            <div class="mt-6 pt-4 border-t flex justify-between items-center">
+                <span class="text-xl font-bold text-gray-800">Total: $<span id="cart-total">0.00</span></span>
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg btn-primary font-semibold" onclick="alert('Proceeding to checkout...')">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white shadow-inner mt-12 py-6">
+        <div class="container mx-auto px-6 text-center text-gray-600">
+            &copy; 2025 ShopSmart. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: 'Vintage Camera',
+                price: 120.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Camera',
+                description: 'A classic vintage camera with a sleek design. Perfect for collectors.',
+            },
+            {
+                id: 2,
+                name: 'Wireless Headphones',
+                price: 85.50,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Headphones',
+                description: 'High-fidelity audio with a comfortable, over-ear fit. Long-lasting battery.',
+            },
+            {
+                id: 3,
+                name: 'Minimalist Watch',
+                price: 250.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Watch',
+                description: 'Simple, elegant, and timeless. A perfect accessory for any occasion.',
+            },
+            {
+                id: 4,
+                name: 'Smart Coffee Mug',
+                price: 45.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Mug',
+                description: 'Keeps your drink at the perfect temperature all day long.',
+            },
+            {
+                id: 5,
+                name: 'Ergonomic Keyboard',
+                price: 75.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Keyboard',
+                description: 'Designed for comfort and efficiency, reducing strain during long work sessions.',
+            },
+            {
+                id: 6,
+                name: 'LED Desk Lamp',
+                price: 30.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Lamp',
+                description: 'Adjustable brightness and color temperature for the perfect lighting.',
+            },
+            {
+                id: 7,
+                name: 'Portable Speaker',
+                price: 60.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Speaker',
+                description: 'Compact and powerful speaker with 360-degree sound. Great for outdoors.',
+            },
+            {
+                id: 8,
+                name: 'Leather Wallet',
+                price: 55.00,
+                image: 'https://placehold.co/400x300/e2e8f0/000?text=Wallet',
+                description: 'Handcrafted from premium leather with multiple card slots.',
+            }
+        ];
+
+        let cart = [];
+
+        // Function to render product cards on the page
+        function renderProducts() {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = '';
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-xl shadow-lg overflow-hidden card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" onerror="this.src='https://placehold.co/400x300/e2e8f0/000?text=Image+Unavailable'" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800">${product.name}</h3>
+                        <p class="text-gray-600 mt-2 text-sm">${product.description}</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-2xl font-semibold text-gray-900">$${product.price.toFixed(2)}</span>
+                            <button onclick="addToCart(${product.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg btn-primary font-semibold">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Function to add a product to the cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existingCartItem = cart.find(item => item.id === productId);
+                if (existingCartItem) {
+                    existingCartItem.quantity++;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                updateCartUI();
+            }
+        }
+
+        // Function to update the cart UI
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const cartItemCountElement = document.getElementById('cart-item-count');
+            const cartEmptyMessage = document.getElementById('cart-empty-message');
+            
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+            } else {
+                cartEmptyMessage.classList.add('hidden');
+            }
+
+            cart.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'flex items-center space-x-4 p-4 bg-gray-50 rounded-lg';
+                cartItemElement.innerHTML = `
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x75/e2e8f0/000?text=Image+Unavailable'" alt="${item.name}" class="w-16 h-12 object-cover rounded">
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-gray-800">${item.name}</h4>
+                        <p class="text-gray-600 text-sm">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="changeQuantity(${item.id}, -1)" class="text-gray-500 hover:text-red-500">-</button>
+                        <span class="font-bold text-gray-800">${item.quantity}</span>
+                        <button onclick="changeQuantity(${item.id}, 1)" class="text-gray-500 hover:text-green-500">+</button>
+                    </div>
+                    <button onclick="removeItem(${item.id})" class="text-red-500 hover:text-red-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                `;
+                cartItemsContainer.appendChild(cartItemElement);
+                total += item.price * item.quantity;
+                totalItems += item.quantity;
+            });
+
+            cartTotalElement.textContent = total.toFixed(2);
+            cartItemCountElement.textContent = totalItems;
+        }
+
+        // Function to change item quantity
+        function changeQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(p => p.id !== productId);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Function to remove an item from the cart
+        function removeItem(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Function to toggle the cart modal visibility
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        // Initial render
+        window.onload = () => {
+            renderProducts();
+            updateCartUI();
+        };
+
+    </script>
+
+</body>
+</html>
